@@ -19,14 +19,9 @@ a.button { text-decoration: none; }
 button.primary { background: #dcf2b4; border-color: #dcf2b4; font-weight: 700; }
 button:disabled { cursor: default; opacity: .55; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #457c39; outline-offset: 2px; }
-.hero { padding: clamp(21px, 5vw, 45px); background: var(--green); color: #f7f8ed; border-radius: 22px; }
 .top, .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero p { color: #e2ebdc; margin-top: 9px; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; border-top: 1px solid #52746a; padding-top: 17px; }
-.metrics strong { display: block; font-size: clamp(22px, 3.7vw, 39px); line-height: 1.3; color: #e7f6ca; font-variant-numeric: tabular-nums; }
-.metrics small, .meta { color: #dfebd9; }
-.panel, details { margin-top: 14px; padding: 15px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+.panel { margin-top: 14px; padding: 15px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
 .fields { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0; }
 label { display: inline-grid; align-content: start; gap: 2px; font-size: 13px; color: var(--muted); }
 input[type=number] { width: 110px; max-width: 100%; padding: 4px 7px; border: 1px solid #bfcabe; border-radius: 6px; background: white; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -39,7 +34,6 @@ summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
 .note { color: var(--muted); font-size: 13px; }
 .source { margin-top: 14px; }
 a { color: #265a44; }
-.chart { display: flex; height: 9px; margin-top: 11px; border-radius: 7px; overflow: hidden; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .choices button[aria-pressed=true] { background: #dcedcf; border-color: #6c9568; font-weight: 700; }
 .tasks label { display: inline-flex; align-items: center; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; }
@@ -52,7 +46,68 @@ a { color: #265a44; }
 .add-item { margin-top: 10px; }
 .row-off .amount { color: var(--muted); }
 #problem { min-height: 1.6em; color: #9c2623; }
-#share-url { width: min(100%, 780px); padding: 7px; margin-top: 5px; }
+#share-url { width: 100%; padding: 7px; margin-top: 5px; }
+.page-header { margin-bottom: 20px; }
+.page-header h1 { font-size: clamp(27px, 4vw, 43px); }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.plan-menu { position: relative; }
+.plan-menu summary { list-style: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; background: var(--card); }
+.plan-menu summary::-webkit-details-marker { display: none; }
+.plan-menu .actions { position: absolute; top: calc(100% + 5px); right: 0; z-index: 3; width: max-content; flex-direction: column; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 340px); gap: 22px; align-items: start; }
+.workspace > * { min-width: 0; }
+.setup, #breakdown { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; }
+.setup .choices, .setup .fields { margin-bottom: 13px; }
+.income-group { margin: 0 0 12px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.income-group legend { padding: 0 6px 0 0; font-weight: 700; }
+.income-group .fields { margin: 0; }
+.advanced { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 5px; }
+#problem:empty { display: none; }
+#breakdown { margin-top: 15px; }
+.group { border-top: 1px solid var(--line); }
+.group:first-child { margin-top: 10px; }
+.group summary { padding: 10px 0; }
+.group .subtotal { font-size: 16px; }
+.group-context { margin: 0 0 8px; }
+.group-context p + p { margin-top: 3px; }
+.line { grid-template-columns: minmax(0, 1fr) minmax(115px, auto) minmax(80px, auto); align-items: start; }
+.line strong { overflow-wrap: anywhere; }
+.line .amount { white-space: nowrap; }
+.results { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; display: grid; gap: 12px; }
+.result-card { background: var(--green); color: #f7f8ed; border-radius: 15px; padding: 17px; }
+.result-card .assessment { padding: 8px 0; background: none; }
+.result-card .assessment strong { font-size: 23px; color: #e7f6ca; }
+.result-card .assessment .rating { font-size: 13px; color: #e2ebdc; }
+.result-card .note { color: #e2ebdc; }
+.result-totals { margin: 10px 0 0; border-top: 1px solid #678b80; padding-top: 7px; }
+.result-totals div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.result-totals dd { margin: 0; text-align: right; color: #e7f6ca; font-weight: 700; font-variant-numeric: tabular-nums; }
+.results .panel { margin: 0; }
+.category-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.category-list li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 4px 0; }
+.category-list strong { text-align: right; white-space: nowrap; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.group summary .dot { margin: 0 6px 2px; }
+.car-settings { display: grid; gap: 6px; }
+.car-settings table { width: 100%; border-collapse: collapse; text-align: left; }
+.car-settings th, .car-settings td { padding: 4px; border-bottom: 1px solid var(--line); }
+.car-settings input { width: min(100%, 85px); }
+.car-settings .fields { margin-top: 4px; }
+.mobile-total { display: none; }
+@media (max-width: 950px) { .workspace { grid-template-columns: minmax(0, 1fr) minmax(245px, 29vw); gap: 12px; } }
+@media (max-width: 760px) {
+  .workspace { display: flex; flex-direction: column; }
+  .workspace > * { width: 100%; }
+  .results { position: static; max-height: none; overflow: visible; }
+  .form-panel { display: contents; }
+  #breakdown { order: 1; margin-top: 0; }
+  .mobile-total { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: fixed; z-index: 2; bottom: 0; left: 0; right: 0; width: 100%; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); background: var(--green); color: #f7f8ed; border: 0; border-radius: 0; }
+  .mobile-total strong { color: #e7f6ca; }
+  main { padding-bottom: 42px; }
+  .wechat-card { bottom: 63px; max-height: calc(100% - 75px); }
+}
+@media (max-width: 520px) { .setup, #breakdown { padding-inline: 12px; } }
+@media print { .mobile-total { display: none !important; } .results { position: static; max-height: none; overflow: visible; } .result-card { color: var(--ink); background: white; } .result-card .note, .result-card .assessment strong, .result-totals dd { color: var(--ink); } }
 .project-links { margin-top: 14px; }
 #storage-status { margin-top: 5px; }
 .wechat-card { position: fixed; z-index: 1; right: 14px; bottom: 14px; width: min(288px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; padding: 14px; border: 1px solid #bfcabe; border-radius: 13px; background: var(--card); box-shadow: 0 4px 24px #142e2933; }
@@ -60,59 +115,55 @@ a { color: #265a44; }
 .wechat-card img { display: block; width: min(180px, 100%); height: auto; margin: 10px auto 0; }
 .wechat-card p { text-align: center; }
 @media (max-width: 760px) { .line { grid-template-columns: 1fr auto; } .line .fields { grid-column: 1/-1; grid-row: 2; } }
-@media (max-width: 520px) { main { width: calc(100% - 22px); margin-top: 11px; } .metrics { grid-template-columns: 1fr; gap: 8px; } .panel, details { padding-inline: 12px; } }
-@media print { .actions, #share-url, .wechat-card { display: none; } main { width: 100%; margin: 0; } .hero { background: white; color: var(--ink); } .hero p, .metrics strong, .metrics small { color: var(--ink); } .line { break-inside: avoid; } }
+@media (max-width: 520px) { main { width: calc(100% - 22px); margin-top: 11px; } .panel { padding-inline: 12px; } }
+@media print { .actions, .header-actions, #share-url, .wechat-card { display: none; } main { width: 100%; margin: 0; } .line { break-inside: avoid; } }
 </style>
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="top"><h1>人生开销计算器</h1><div class="actions"><button type="button" id="reset">恢复默认</button><button type="button" id="share" class="primary">复制方案链接</button></div></div>
-    <p id="period"></p>
-    <div class="metrics">
-      <div>个人累计现金支出<strong id="total">—</strong><small>房车按所填比例计入，车辆扣处置回款</small></div>
-      <div>扣除养老金后的资金需求<strong id="net">—</strong><small>累计支出减去测算期内养老金</small></div>
-      <div>退休时计划储备<strong id="reserve">—</strong><small>退休缺口加额外医疗及护理保障</small></div>
-    </div>
-    <p id="share-status" role="status" hidden></p>
+  <header class="page-header">
+    <div class="top"><h1>人生开销计算器</h1><div class="header-actions"><button type="button" id="share" class="primary" aria-describedby="share-note">分享方案</button><details class="plan-menu" id="plan-menu"><summary aria-label="更多方案操作">⋯</summary><div class="actions"><button type="button" id="reset">恢复默认</button><button type="button" id="save-plan">保存到本机</button><button type="button" id="clear-plan" disabled>清除本地保存</button></div></details></div></div>
+    <p class="note" id="share-note">分享链接包含已填写的收入和存款。</p>
+    <p id="share-status" class="note" role="status" hidden></p>
     <input id="share-url" type="text" readonly hidden aria-label="当前方案链接">
+    <p id="storage-status" class="note" role="status"></p>
   </header>
-  <section class="panel" aria-labelledby="mode-title">
-    <h2 id="mode-title">选择测算方式</h2>
+  <div class="workspace">
+  <div class="form-panel">
+  <section class="setup" aria-labelledby="mode-title">
+    <h2 id="mode-title">基本情况</h2>
     <div class="choices" aria-label="测算方式"><button type="button" data-mode="current">按当前消费</button><button type="button" data-mode="template">按人生模板</button></div>
     <p id="mode-note" class="note"></p>
-    <div id="preset-box"><div class="choices" aria-label="生活水平"><button type="button" data-preset="thrifty">节省 · 2,000元/月</button><button type="button" data-preset="regular">普通 · 3,000元/月</button><button type="button" data-preset="comfortable">宽裕 · 5,000元/月</button></div><p class="note">选择档次会更新工作期和退休期的日常预算。房、车、婚育沿用各自清单的金额和分摊。</p></div>
-    <div class="fields tasks" id="tasks"></div>
-  </section>
-  <section class="panel" aria-labelledby="period-title">
-    <h2 id="period-title">测算时间</h2>
     <div class="fields" id="timeline"></div>
-    <p class="note">按周岁计算，持续支出算到满结束年龄为止。一次性项目发生在所填年龄，末年保留车辆处置和身后费用。金额按2025年人民币购买力估算。</p>
+    <fieldset class="income-group"><legend>当前收入与存款</legend><div id="income-settings" class="fields"></div></fieldset>
+    <div id="preset-box"><div class="choices" aria-label="生活水平"><button type="button" data-preset="thrifty">节省 · 2,000元/月</button><button type="button" data-preset="regular">普通 · 3,000元/月</button><button type="button" data-preset="comfortable">宽裕 · 5,000元/月</button></div></div>
+    <div class="fields tasks" id="tasks" role="group" aria-label="人生大项"></div>
+    <details class="advanced"><summary>详细调整</summary><div class="fields" id="timeline-advanced"></div><p class="note">年龄按周岁填写。持续支出算到满预期寿命，金额按2025年人民币购买力估算。</p></details>
     <p id="problem" class="note" role="status"></p>
   </section>
-  <section class="panel" aria-labelledby="income-title">
-    <h2 id="income-title">收入与预算评价</h2>
-    <div id="income-settings" class="fields"></div>
-    <div id="assessment" class="assessment" aria-live="polite"></div>
-    <p class="note">资金来源为已有可用存款、退休前到手收入及退休后养老金。覆盖率为资金来源 ÷ 累计支出，暂按实际购买力不变测算。分档线为80%、100%、120%，按全期总额评价。分享链接包含已填写的收入和存款。</p>
+  <section id="breakdown" aria-labelledby="expense-title">
+    <div class="section-head"><h2 id="expense-title">分项清单</h2><div class="actions"><button type="button" id="edit" aria-pressed="false">编辑项目</button><button type="button" id="toggle">展开全部</button></div></div>
+    <div id="groups"></div>
   </section>
-  <section class="panel" aria-labelledby="expense-title">
-    <div class="section-head"><h2 id="expense-title">分项清单</h2><div class="actions"><button type="button" id="edit" aria-pressed="false">编辑项目</button><button type="button" id="toggle">展开全部</button><button type="button" id="save-plan">保存到本机</button><button type="button" id="clear-plan" disabled>清除本地保存</button></div></div>
-    <p class="note">可直接修改金额、年龄和分摊比例。开启编辑项目后，可修改名称、依据和计入状态，在各大类下新增月付、年付或一次性费用。</p>
-    <p class="note">保存后，再次打开页面会恢复本机方案。通过分享链接打开时优先显示链接里的方案。清除本地保存只删除已保存的副本。</p>
-    <p id="storage-status" class="note" role="status"></p>
-    <div class="chart" id="chart" aria-hidden="true"></div>
-  </section>
-  <div id="groups"></div>
-  <section class="panel" aria-labelledby="retirement-title">
-    <div class="section-head"><h2 id="retirement-title">养老和医疗保障</h2><button type="button" id="retire-preset">退休日常改为3,000元/月</button></div>
+  </div>
+  <aside class="results" id="results" aria-label="测算结果" tabindex="-1">
+    <section class="result-card" aria-labelledby="result-title">
+      <h2 id="result-title">收入与预算</h2>
+      <div id="assessment" class="assessment" aria-live="polite"></div>
+      <dl class="result-totals"><div><dt>累计支出</dt><dd id="total">—</dd></div><div><dt>扣除养老金后</dt><dd id="net">—</dd></div><div><dt>退休储备</dt><dd id="reserve">—</dd></div></dl>
+      <p class="note" id="period"></p>
+    </section>
+    <details class="panel"><summary>养老和医疗设置</summary>
     <div class="fields" id="retirement-settings"></div>
     <div id="retirement-result"></div>
-    <p class="note">额外保障用于超出已计常规医疗和居家护理的部分。尚未使用的储备留在资金账中。养老金按固定购买力估算，储备的实际收益按零估算。</p>
-  </section>
+    <p class="note">养老储备含退休资金缺口及额外医疗、护理保障。按固定购买力和零实际收益估算。</p>
+    <button type="button" id="retire-preset">退休日常改为3,000元/月</button>
+    </details>
+    <section class="panel" aria-labelledby="category-title"><h2 id="category-title">支出占比</h2><ul id="category-list" class="category-list"></ul></section>
+  </aside>
+  </div>
   <footer class="panel note source">
-    <p><strong>默认依据</strong>　生活费、房租、婚嫁加项、子女预算和起止年龄来自本次讨论。子女60万元参考你提供的全国至18岁58万元、城镇71.30万元、乡村39.20万元。表内分项没有实际报价的部分采用预算拆分，可直接修改。全国居民消费水平仅供对照。<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener noreferrer">国家统计局2025年居民收支数据</a></p>
-    <p>住房计入本金和利息，房产余值另看。共用房车费用归房车清单。医疗按报销后的自付金额估算。彩礼计男方支出，实际返还或带回共同家庭的钱可填写抵减项。各项持续支出按设定区间均摊，结婚、生育、赡养和换车时点可按家庭计划调整。</p>
+    <p>默认值为县城生活示例。住房、首辆车购置和婚礼设为本人全额承担，之后购车、用车和子女抚养设为各承担一半。各项均可修改。<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener noreferrer">国家统计局2025年居民收支参考</a></p>
     <nav class="actions project-links" aria-label="项目与关注">
       <a class="button" href="https://github.com/wuiyan/life-budget-calculator" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
       <a class="button" href="https://github.com/wuiyan/life-budget-calculator/issues/new" target="_blank" rel="noopener noreferrer">反馈问题或建议</a>
@@ -120,6 +171,7 @@ a { color: #265a44; }
     </nav>
   </footer>
 </main>
+<button type="button" id="mobile-result" class="mobile-total"><span>累计支出 <strong id="mobile-amount">—</strong></span><span>查看结果 ↑</span></button>
 <aside id="wechat-card" class="wechat-card" aria-labelledby="wechat-title" hidden>
   <div class="section-head"><h2 id="wechat-title">关注微信公众号</h2><button type="button" id="close-wechat" aria-label="关闭公众号卡片">关闭</button></div>
   <img src="assets/wechat-qrcode.jpg" width="430" height="430" alt="微信公众号二维码">
@@ -129,14 +181,15 @@ a { color: #265a44; }
 'use strict';
 const $ = id => document.getElementById(id);
 const savedPlanKey = 'life-budget-calculator:plan:v1';
-const wechatSeenKey = 'life-budget-calculator:wechat-seen';
 const field = (key, label, initial, max = 100000000, step = 1) => ({ key, label, initial, max, step });
 const age = (key, label, initial) => field(key, label, initial, 120);
 const amount = (key, label, value) => field(key, label, value, 10000, 0.01);
+// Saved plans use annual values. Convert only at the input boundary.
+const monthlyDisplay = (key, value) => ({ ...amount(key, '元/月', value), displayScale: 10000 / 12 });
 const rate = (key, label, value) => field(key, label, value, 100);
 const timeline = [age('start', '当前年龄（岁）', 24), age('retire', '退休及领养老金年龄', 60), age('late', '高龄阶段（岁）', 75), age('end', '预期寿命（岁）', 80), field('year', '当前年龄对应年份', 2026, 9999)];
 const retirement = [field('pension', '到手养老金（元/月）', 2000), amount('bufferLow', '额外保障下限（万）', 10), amount('bufferHigh', '额外保障上限（万）', 20)];
-const income = [field('salary', '退休前到手收入（元/月）', 0), amount('savings', '当前可用存款（万）', 0)];
+const income = [field('salary', '当前到手月收入（元，计至退休）', 0), amount('savings', '当前可用存款（万）', 0)];
 const row = (title, note, fields, cost) => ({ title, note, fields, cost });
 const groups = [];
 const group = (title, color, fields, ranges, rows) => groups.push({ title, color, fields, ranges, rows });
@@ -166,14 +219,14 @@ const yearsText = (range, s) => {
 const ageText = value => `${value}岁`;
 
 group('日常生活', '#72a06b', [], s => s.mode === 'current' ? [yearsText(currentLife(s), s)] : [yearsText(work(s), s), yearsText(earlyRetirement(s), s), yearsText(lateRetirement(s), s)], [
-  monthly('food', '饮食', 1300, '个人买菜、食堂和普通外食。工作期3,000元/月的预算拆分。', work),
+  monthly('food', '饮食', 1300, '个人买菜、食堂和普通外食。', work),
   monthly('supplies', '衣物、日用品和个人设备', 450, '工作期衣鞋、洗护理发、手机电脑等更新。', work),
   monthly('utilities', '水电燃气和通信', 250, '工作期本人分摊的水电、燃气、手机和宽带。', work),
   monthly('transit', '公共交通和打车', 150, '工作期一般出行，私家车支出另列。', work),
   monthly('health', '常规医疗', 250, '工作期门诊、用药和体检等个人自付。', work),
   monthly('leisure', '社交、娱乐和旅行', 600, '工作期人情、休闲和普通旅行。蜜月归婚礼。', work),
-  row('退休前段日常', '沿用原预算每年2万元，含居家生活和常规医疗。', [amount('retireDaily', '万元/年', 2)], recurring('retireDaily', earlyRetirement)),
-  row('高龄阶段日常', '沿用原预算每年2.3万元，考虑常规医疗及康复增加。', [amount('lateDaily', '万元/年', 2.3)], recurring('lateDaily', lateRetirement)),
+  row('退休前段日常', '含居家生活和常规医疗。', [monthlyDisplay('retireDaily', 2)], recurring('retireDaily', earlyRetirement)),
+  row('高龄阶段日常', '含常规医疗及康复费用。', [monthlyDisplay('lateDaily', 2.3)], recurring('lateDaily', lateRetirement)),
   ...[['currentFood', '饮食', 1300], ['currentSupplies', '衣物、日用品和个人设备', 450], ['currentUtilities', '水电燃气和通信', 250], ['currentTransit', '公共交通和打车', 150], ['currentHealth', '常规医疗', 250], ['currentLeisure', '社交、娱乐和旅行', 600]].map(([key, title, value]) => ({
     ...monthly(key, title, value, '填写目前实际月支出，按当前购买力持续到预期寿命。', currentLife), mode: 'current'
   }))
@@ -182,7 +235,7 @@ group('日常生活', '#72a06b', [], s => s.mode === 'current' ? [yearsText(curr
 const rent = s => [s.start, s.tasks.house ? s.buy : s.end];
 const owner = s => [s.buy, s.end];
 const buyAge = s => s.buy;
-group('住房', '#318375', [age('buy', '买房年龄', 30), field('mortgageYears', '按揭计息年数', 20, 120), rate('homeShare', '男方承担（%）', 100)], s => [`租房 ${yearsText(rent(s), s)}`, ...(s.tasks.house ? [`购房 ${ageText(s.buy)}`] : [])], [
+group('住房', '#318375', [age('buy', '买房年龄', 30), field('mortgageYears', '按揭计息年数', 20, 120), rate('homeShare', '本人承担（%）', 100)], s => [`租房 ${yearsText(rent(s), s)}`, ...(s.tasks.house ? [`购房 ${ageText(s.buy)}`] : [])], [
   { ...monthly('rent', '房租', 800, '填写实际承担的月租。买房计划开启时算到买房；关闭时按全期计算。不租房可填0。', rent), always: true },
   event('housePrice', '房价本金', 60, '县城一套房的基准总价，已含首付和贷款本金。按购房时确认预算。', buyAge, percent('homeShare')),
   row('按揭利息', '贷款期总利息15万元，按所填按揭年数平均分摊。', [amount('interest', '总利息（万）', 15)], recurring('interest', s => [s.buy, s.buy + s.mortgageYears], s => s.homeShare / 100 / s.mortgageYears)),
@@ -198,26 +251,26 @@ const cars = [1, 2, 3].flatMap(n => {
   const sell = s => n < 3 ? s[`car${n + 1}`] : s.stopCar;
   const share = percent(`carShare${n}`);
   return [
-    event(`carCost${n}`, `${label}购置`, 12, `默认落地12万元，按该车的男方承担比例计算。`, buy, share),
+    event(`carCost${n}`, `${label}购置`, 12, `默认落地12万元，按该车的本人承担比例计算。`, buy, share),
     event(`carSale${n}`, `${label}处置回款`, 2, '默认回收2万元，按照购置分摊比例冲减支出。', sell, s => -share(s), true)
   ];
 });
-group('汽车', '#4b7895', [age('car1', '第一辆购置年龄', 30), age('car2', '第二辆购置年龄', 45), age('car3', '第三辆购置年龄', 60), age('stopCar', '停止用车年龄', 75), rate('carShare1', '首辆购置男方（%）', 100), rate('carShare2', '第二辆购置男方（%）', 50), rate('carShare3', '第三辆购置男方（%）', 50), rate('runShare1', '首辆运行男方（%）', 50), rate('runShare', '后续运行男方（%）', 50)], s => [`用车 ${yearsText(carUse(s), s)}`, `购置 ${s.car1} / ${s.car2} / ${s.car3}岁`], [
+group('汽车', '#4b7895', [age('car1', '第一辆购置年龄', 30), age('car2', '第二辆购置年龄', 45), age('car3', '第三辆购置年龄', 60), age('stopCar', '停止用车年龄', 75), rate('carShare1', '首辆购置本人承担（%）', 100), rate('carShare2', '第二辆购置本人承担（%）', 50), rate('carShare3', '第三辆购置本人承担（%）', 50), rate('runShare1', '首辆用车本人承担（%）', 50), rate('runShare', '后续用车本人承担（%）', 50)], s => [`用车 ${yearsText(carUse(s), s)}`, `购置 ${s.car1} / ${s.car2} / ${s.car3}岁`], [
   ...cars,
   ...[['insurance', '保险', 0.28], ['fuel', '油电', 0.34], ['parking', '停车', 0.12], ['service', '保养和维修', 0.16]].map(([key, title, value]) => row(title, '家庭全年用车0.9万元的分项预算，按对应阶段比例分摊。', [amount(key, '家庭万元/年', value)], (s, window) => s[key] * (inYears([s.car1, s.car2], window) * s.runShare1 + inYears([s.car2, s.stopCar], window) * s.runShare) / 100))
 ]);
 
 const wedding = s => s.wedding;
-group('结婚', '#b27653', [age('wedding', '结婚年龄', 30), rate('weddingShare', '男方承担（%）', 100)], s => [`结婚 ${ageText(s.wedding)}`], [
-  ...[['banquet', '婚宴', 4], ['ceremony', '婚庆和布置', 2], ['photos', '婚纱和摄影', 1], ['honeymoon', '蜜月', 1]].map(([key, title, value]) => event(key, title, value, '原婚礼与蜜月8万元的本页拆分。饰品归三金。', wedding, percent('weddingShare'))),
-  ...[['bridePrice', '彩礼', 30], ['gold', '三金和婚戒', 8], ['ritual', '其他仪式', 2]].map(([key, title, value]) => event(key, title, value, '按你指定另加40万元的本页示例拆分，可按当地情况修改。', wedding, percent('weddingShare'))),
-  event('weddingRefund', '男方收到的返还或礼金', 0, '默认0万元。填男方实际收到、可用于抵减此次支出的金额。', wedding, () => -1)
+group('结婚', '#b27653', [age('wedding', '结婚年龄', 30), rate('weddingShare', '本人承担（%）', 100)], s => [`结婚 ${ageText(s.wedding)}`], [
+  ...[['banquet', '婚宴', 4], ['ceremony', '婚庆和布置', 2], ['photos', '婚纱和摄影', 1], ['honeymoon', '蜜月', 1]].map(([key, title, value]) => event(key, title, value, '婚礼与蜜月预算。饰品归三金。', wedding, percent('weddingShare'))),
+  ...[['bridePrice', '彩礼', 30], ['gold', '三金和婚戒', 8], ['ritual', '其他仪式', 2]].map(([key, title, value]) => event(key, title, value, '婚嫁仪式预算，可按当地情况修改。', wedding, percent('weddingShare'))),
+  event('weddingRefund', '本人收到的返还或礼金', 0, '默认0万元。填本人实际收到、可用于抵减此次支出的金额。', wedding, () => -1)
 ]);
 
 const child = s => [s.childAge, s.childAge + s.childYears];
 const college = s => [child(s)[1], child(s)[1] + s.collegeYears];
 const childCost = key => recurring(key, child, s => s.childShare / 100 / s.childYears);
-group('一个孩子', '#ac8e39', [age('childAge', '孩子出生时男方年龄', 32), field('childYears', '基础抚养年数', 18, 40), rate('childShare', '男方承担（%）', 50), field('collegeYears', '继续就学年数', 4, 20)], s => [`基础抚养 ${yearsText(child(s), s)}`], [
+group('一个孩子', '#ac8e39', [age('childAge', '孩子出生时本人年龄', 32), field('childYears', '基础抚养年数', 18, 40), rate('childShare', '本人承担（%）', 50), field('collegeYears', '继续就学年数', 4, 20)], s => [`基础抚养 ${yearsText(child(s), s)}`], [
   event('birthCare', '生育及新生儿自付', 2, '计在孩子出生当年。各基础分项合计默认60万元。', s => s.childAge, percent('childShare')),
   ...[['childDaily', '孩子生活和用品', 18], ['childcare', '托育及学前', 12], ['childEducation', '学校教育及活动', 18], ['childHealth', '孩子医疗', 4], ['childOther', '孩子出行、休闲及其他', 6]].map(([key, title, value]) => row(title, '家庭60万元预算的示例拆分。与共用房车分开，按基础抚养年数均摊用于区间测算。', [amount(key, '家庭阶段总额（万）', value)], childCost(key))),
   row('继续就学或大学', '默认0万元。填写家庭每年计划承担额，可纳入孩子成年后的学费和生活费。', [amount('college', '家庭万元/年', 0)], recurring('college', college, percent('childShare')))
@@ -225,9 +278,9 @@ group('一个孩子', '#ac8e39', [age('childAge', '孩子出生时男方年龄',
 
 const parents = s => [s.parentsAge, s.parentsAge + s.parentsYears];
 group('赡养父母', '#88866a', [age('parentsAge', '开始赡养年龄', 40), field('parentsYears', '赡养年数', 15, 120)], s => [yearsText(parents(s), s)], [
-  monthly('parentDaily', '生活补贴', 750, '原男方每月1,000元总预算中的生活补贴。', parents),
-  monthly('parentMedical', '医疗和照护', 200, '父母医疗和照护费用，按男方份额折合每月。', parents),
-  monthly('parentEnd', '父母丧葬分摊', 50, '按赡养期均摊，计入男方每月总预算。', parents)
+  monthly('parentDaily', '生活补贴', 750, '父母日常生活补贴。', parents),
+  monthly('parentMedical', '医疗和照护', 200, '父母医疗和照护费用，按本人份额折合每月。', parents),
+  monthly('parentEnd', '父母丧葬分摊', 50, '按赡养期均摊，计入本人每月总预算。', parents)
 ]);
 
 const careRange = s => [s.end - s.careMonths / 12, s.end];
@@ -247,9 +300,18 @@ const presetKeys = groups[0].rows.filter(r => !r.mode).map(r => r.fields[0].key)
 const allFields = [...timeline, ...retirement, ...income, ...groups.flatMap(g => [...g.fields, ...g.rows.flatMap(r => r.fields)])];
 const defaults = Object.fromEntries(allFields.map(f => [f.key, f.initial]));
 const nf = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const percentFormat = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const money = value => `${nf.format(Math.abs(value) < 0.005 ? 0 : value)} 万元`;
 const inputs = new Map();
-const charts = [];
+const groupNotes = [
+  '含常规医疗。房租、私家车和晚年付费照护在对应分类另计。',
+  '房价已含首付和贷款本金。贷款利息按年均摊，房屋余值另计。',
+  '处置回款冲减支出。保险、油电、停车和保养按用车阶段分摊。',
+  '默认婚礼与蜜月8万元，彩礼、三金及其他仪式40万元。返还和礼金可填抵减项。',
+  '默认基础抚养18年、家庭总预算60万元。共用房车费用另计。',
+  '按本人承担的生活、医疗照护和身后费用折合月费。',
+  '居家照护默认安排在测算末段。常规医疗已计入日常生活。'
+];
 const taskInputs = new Map();
 const newTasks = () => Object.fromEntries(['template', 'current'].map(mode => [mode, Object.fromEntries(Object.keys(taskLabels).map(key => [key, mode === 'template']))]));
 let mode = 'template';
@@ -261,6 +323,17 @@ const rowKey = r => r.fields[0].key;
 const visibleRow = (g, r, s) => (!g.task || s.tasks[g.task] || r.always)
   && (g !== groups[0] || (r.mode || 'template') === s.mode);
 
+function setFieldValue(f, input, value) {
+  if (f.displayScale) {
+    input.value = (value * f.displayScale).toFixed(2);
+    input.dataset.displayValue = input.value;
+    input.dataset.savedValue = value;
+    input.dataset.displayScale = f.displayScale;
+  } else {
+    input.value = value;
+  }
+}
+
 function mountFields(container, fields) {
   for (const f of fields) {
     const label = document.createElement('label');
@@ -268,27 +341,49 @@ function mountFields(container, fields) {
     const input = document.createElement('input');
     input.type = 'number';
     input.min = f.key === 'year' || f.key === 'mortgageYears' || f.key === 'childYears' ? 1 : 0;
-    input.max = f.max;
+    input.max = f.displayScale ? (f.max * f.displayScale).toFixed(2) : f.max;
     input.step = f.step;
-    input.value = f.initial;
+    setFieldValue(f, input, f.initial);
     label.append(input);
     container.append(label);
     inputs.set(f.key, input);
   }
 }
 
+function mountCarSettings(container, fields) {
+  container.className = 'car-settings';
+  container.innerHTML = '<table><thead><tr><th scope="col">车辆</th><th scope="col">购置年龄</th><th scope="col">购置本人承担</th></tr></thead><tbody></tbody></table><div class="fields"></div>';
+  const byKey = Object.fromEntries(fields.map(f => [f.key, f]));
+  const body = container.querySelector('tbody');
+  for (const [index, name] of ['首辆车', '第二辆车', '第三辆车'].entries()) {
+    const number = index + 1;
+    const line = body.insertRow();
+    const title = document.createElement('th');
+    title.scope = 'row';
+    title.textContent = name;
+    line.append(title);
+    for (const [key, unit] of [[`car${number}`, '岁'], [`carShare${number}`, '%']]) {
+      mountFields(line.insertCell(), [{ ...byKey[key], label: unit }]);
+      inputs.get(key).setAttribute('aria-label', byKey[key].label);
+    }
+  }
+  mountFields(container.querySelector('.fields'), ['stopCar', 'runShare1', 'runShare'].map(key => byKey[key]));
+}
+
 function mountGroups() {
   groups.forEach((g, i) => {
     g.task = taskKeys[i];
     const details = document.createElement('details');
-    details.open = i === 0;
-    details.innerHTML = `<summary>${g.title}<span class="subtotal"></span></summary><p class="note"></p>`;
+    details.className = 'group';
+    details.innerHTML = `<summary><span class="dot" aria-hidden="true"></span>${g.title}<span class="subtotal"></span></summary><div class="group-context note"><p class="group-period"></p><p>${groupNotes[i]}</p></div>`;
+    details.querySelector('.dot').style.backgroundColor = g.color;
     g.display = details.querySelector('.subtotal');
-    g.period = details.querySelector('p');
+    g.period = details.querySelector('.group-period');
     if (g.fields.length) {
       const settings = document.createElement('div');
       settings.className = 'fields';
-      mountFields(settings, g.fields);
+      if (g.task === 'car') mountCarSettings(settings, g.fields);
+      else mountFields(settings, g.fields);
       details.append(settings);
       g.settings = settings;
     }
@@ -326,10 +421,11 @@ function mountGroups() {
     });
     details.append(g.add);
     $('groups').append(details);
-    const chart = document.createElement('span');
-    chart.style.background = g.color;
-    $('chart').append(chart);
-    charts.push(chart);
+    const category = document.createElement('li');
+    category.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${g.title}</span><strong></strong>`;
+    category.querySelector('.dot').style.backgroundColor = g.color;
+    g.categoryValue = category.querySelector('strong');
+    $('category-list').append(category);
   });
 }
 
@@ -419,7 +515,7 @@ function mountTasks() {
 function setInputs(values) {
   for (const f of allFields) {
     const value = typeof values[f.key] === 'number' && Number.isFinite(values[f.key]) ? values[f.key] : f.initial;
-    inputs.get(f.key).value = value;
+    setFieldValue(f, inputs.get(f.key), value);
   }
 }
 
@@ -462,19 +558,6 @@ function loadActivePlan() {
 function showWechatCard(open) {
   $('wechat-card').hidden = !open;
   $('open-wechat').setAttribute('aria-expanded', String(open));
-}
-
-function offerWechatCard(manual = false) {
-  const now = new Date();
-  const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-  try {
-    if (!manual && localStorage.getItem(wechatSeenKey) === today) return;
-    localStorage.setItem(wechatSeenKey, today);
-  } catch {
-    if (!manual) return;
-  }
-  showWechatCard(true);
-  if (manual) $('close-wechat').focus();
 }
 
 function loadPlan(saved) {
@@ -539,21 +622,19 @@ function showAssessment(s, result) {
   const output = $('assessment');
   output.replaceChildren();
   if (!s.salary && !s.savings && inYears(work(s), active(s))) {
-    output.textContent = '填写到手收入或可用存款，查看预算覆盖率和评价。';
+    output.textContent = '填写到手收入或可用存款，查看覆盖率与资金缺口。';
     return;
   }
   const resources = result.employment + result.pension + s.savings;
   const difference = resources - result.total;
   const coverage = result.total > 0 ? resources / result.total : Infinity;
-  const bands = [
-    [1.2, '余量较充足', '预计资金可覆盖支出，另有相当于预算两成以上的余量。'],
-    [1, '基本覆盖', '预计资金能覆盖预算，留给额外支出的空间较小。'],
-    [0.8, '需要补足', '预计资金还差一部分，可查看各项开支对缺口的影响。'],
-    [0, '缺口较大', '预计资金覆盖不到预算的八成，资金缺口较明显。']
-  ];
-  const [, title, note] = bands.find(([min]) => coverage >= min);
+  const bands = [[1.2, '余量较充足'], [1, '基本覆盖'], [0.8, '需要补足'], [0, '缺口较大']];
+  const [, title] = bands.find(([min]) => coverage >= min);
+  const rating = document.createElement('p');
+  rating.className = 'rating';
+  rating.textContent = result.total > 0 ? `${title} · 覆盖率 ${percentFormat.format(coverage)}` : '暂无计入的净支出';
   const headline = document.createElement('strong');
-  headline.textContent = result.total > 0 ? `${title} · 覆盖率 ${new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 }).format(coverage)}` : '暂无计入的净支出';
+  headline.textContent = `${difference >= 0 ? '预计结余' : '预计缺口'} ${money(Math.abs(difference))}`;
   const meter = document.createElement('meter');
   meter.min = 0;
   meter.max = 1.2;
@@ -563,11 +644,9 @@ function showAssessment(s, result) {
   meter.value = Math.min(coverage, 1.2);
   meter.setAttribute('aria-label', '预算覆盖率');
   const detail = document.createElement('p');
-  detail.textContent = `预计可用 ${money(resources)} · 累计支出 ${money(result.total)} · ${difference >= 0 ? '预计结余' : '预计缺口'} ${money(Math.abs(difference))}`;
-  const copy = document.createElement('p');
-  copy.className = 'note';
-  copy.textContent = result.total > 0 ? note : '';
-  output.append(headline, meter, detail, copy);
+  detail.className = 'note';
+  detail.textContent = `全期预计可用 ${money(resources)}，含存款、收入和养老金`;
+  output.append(rating, headline, meter, detail);
 }
 
 function render() {
@@ -581,7 +660,7 @@ function render() {
   $('edit').textContent = editing ? '完成编辑' : '编辑项目';
   $('mode-note').textContent = mode === 'current'
     ? '按目前的月消费一直算到预期寿命，人生大项默认关闭，可逐项开启。'
-    : '先选生活档次，再勾选计划安排的人生大项。默认选中此前讨论的县城方案。';
+    : '选择生活档次，再勾选计划中的人生大项。';
   document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
   for (const [key, input] of taskInputs) input.checked = s.tasks[key];
   groups.forEach((g, i) => {
@@ -593,6 +672,8 @@ function render() {
       r.line.hidden = !visibleRow(g, r, s) || (!editing && Boolean(patch?.disabled));
       r.line.classList.toggle('row-off', Boolean(patch?.disabled));
       r.editor.hidden = !editing;
+      r.period.hidden = !editing;
+      r.noteDisplay.hidden = !editing;
       r.titleDisplay.textContent = patch?.title?.trim() || r.title;
       r.noteDisplay.textContent = patch?.note ?? r.note;
     });
@@ -602,7 +683,10 @@ function render() {
     const valid = input.closest('[hidden], .row-off') || (input.validity.valid && Number.isFinite(input.valueAsNumber));
     input.setAttribute('aria-invalid', String(!valid));
     if (!valid) error = '请检查标记的数字，填入对应范围内的值。';
-    s[key] = input.valueAsNumber;
+    const scale = Number(input.dataset.displayScale);
+    s[key] = scale && input.valueAsNumber === Number(input.dataset.displayValue)
+      ? Number(input.dataset.savedValue)
+      : input.valueAsNumber / (scale || 1);
   }
   if (!error && s.start >= s.end) error = '预期寿命须大于当前年龄。';
   if (!error && mode === 'template' && s.retire > s.late && s.late < s.end) error = '高龄阶段不能早于退休年龄。';
@@ -621,6 +705,7 @@ function render() {
   $('save-plan').disabled = Boolean(error);
   if (error) {
     $('total').textContent = $('net').textContent = $('reserve').textContent = '—';
+    $('mobile-amount').textContent = '—';
     $('period').textContent = '请修正测算条件';
     $('retirement-result').textContent = '';
     $('assessment').textContent = '请修正测算条件后查看评价。';
@@ -629,7 +714,7 @@ function render() {
       g.period.textContent = '';
       g.rows.forEach(r => { r.display.textContent = '—'; r.period.textContent = ''; });
       customByGroup[i].forEach(item => item.display(s));
-      charts[i].style.flexGrow = 0;
+      g.categoryValue.textContent = '—';
     });
     return null;
   }
@@ -637,6 +722,7 @@ function render() {
   const endYear = s.year + s.end - s.start;
   $('period').textContent = `${s.start}岁至满${s.end}岁 · ${s.end - s.start}年 · ${s.year}–${endYear}年（推算）`;
   $('total').textContent = money(result.total);
+  $('mobile-amount').textContent = $('total').textContent;
   $('net').textContent = money(result.total - result.pension);
   const hasRetirement = s.retire < s.end;
   $('reserve').textContent = hasRetirement ? `${nf.format(result.gap + s.bufferLow)}–${money(result.gap + s.bufferHigh)}` : '本期无退休阶段';
@@ -651,18 +737,23 @@ function render() {
       r.period.textContent = r.cost.period ? r.cost.period(s) : yearsText(carUse(s), s);
     });
     customByGroup[i].forEach((item, j) => item.display(s, cost.custom[j]));
-    charts[i].style.flexGrow = Math.max(0, cost.total);
-    charts[i].title = `${g.title} ${money(cost.total)}`;
+    const share = result.total > 0 ? ` · ${percentFormat.format(cost.total / result.total)}` : '';
+    g.categoryValue.textContent = money(cost.total) + share;
   });
   return s;
 }
 
-mountFields($('timeline'), timeline);
+mountFields($('timeline'), timeline.filter(f => ['start', 'end', 'retire'].includes(f.key)));
+mountFields($('timeline-advanced'), timeline.filter(f => ['late', 'year'].includes(f.key)));
 mountFields($('retirement-settings'), retirement);
 mountFields($('income-settings'), income);
 mountGroups();
 mountTasks();
 loadActivePlan();
+const planMenu = $('plan-menu');
+document.addEventListener('click', event => {
+  if (planMenu.open && !planMenu.contains(event.target)) planMenu.open = false;
+});
 window.addEventListener('hashchange', loadActivePlan);
 window.addEventListener('storage', event => {
   if (event.key === savedPlanKey || event.key === null) $('clear-plan').disabled = !storedPlan();
@@ -683,22 +774,27 @@ $('clear-plan').addEventListener('click', () => {
     $('storage-status').textContent = '已清除本地保存。';
   } catch { $('storage-status').textContent = '浏览器无法清除本地保存。'; }
 });
-$('open-wechat').addEventListener('click', () => offerWechatCard(true));
+$('open-wechat').addEventListener('click', () => {
+  showWechatCard(true);
+  $('close-wechat').focus();
+});
 $('close-wechat').addEventListener('click', () => {
   showWechatCard(false);
   if (document.activeElement === $('close-wechat')) $('open-wechat').focus({ preventScroll: true });
 });
-if (navigator.locks) {
-  navigator.locks.request(wechatSeenKey, () => offerWechatCard()).catch(() => offerWechatCard());
-} else {
-  offerWechatCard();
-}
+$('mobile-result').addEventListener('click', () => {
+  $('results').scrollIntoView();
+  $('results').focus({ preventScroll: true });
+});
 document.querySelector('main').addEventListener('input', event => {
   if (event.target.type === 'number' && !event.target.closest('.edit-fields')) render();
 });
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => { mode = button.dataset.mode; render(); }));
 document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
-  presetValues[button.dataset.preset].forEach((value, i) => { inputs.get(presetKeys[i]).value = value; });
+  presetValues[button.dataset.preset].forEach((value, i) => {
+    const f = allFields.find(item => item.key === presetKeys[i]);
+    setFieldValue(f, inputs.get(f.key), value);
+  });
   render();
 }));
 $('edit').addEventListener('click', () => { editing = !editing; render(); });
@@ -709,8 +805,9 @@ $('reset').addEventListener('click', () => {
   $('share-status').hidden = true;
 });
 $('retire-preset').addEventListener('click', () => {
-  inputs.get('retireDaily').value = 3.6;
-  inputs.get('lateDaily').value = 3.6;
+  for (const key of ['retireDaily', 'lateDaily']) {
+    setFieldValue(allFields.find(f => f.key === key), inputs.get(key), 3.6);
+  }
   render();
 });
 $('toggle').addEventListener('click', () => {
