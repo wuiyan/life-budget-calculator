@@ -14,9 +14,11 @@ h1, h2, p { margin: 0; }
 h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.15; font-weight: 750; letter-spacing: -.04em; }
 h2 { font-size: 21px; }
 button, input { font: inherit; }
-button { cursor: pointer; border: 1px solid #c2cec2; border-radius: 8px; background: var(--card); color: var(--ink); padding: 7px 13px; }
+button, a.button { cursor: pointer; border: 1px solid #c2cec2; border-radius: 8px; background: var(--card); color: var(--ink); padding: 7px 13px; }
+a.button { text-decoration: none; }
 button.primary { background: #dcf2b4; border-color: #dcf2b4; font-weight: 700; }
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #457c39; outline-offset: 2px; }
+button:disabled { cursor: default; opacity: .55; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #457c39; outline-offset: 2px; }
 .hero { padding: clamp(21px, 5vw, 45px); background: var(--green); color: #f7f8ed; border-radius: 22px; }
 .top, .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -51,9 +53,15 @@ a { color: #265a44; }
 .row-off .amount { color: var(--muted); }
 #problem { min-height: 1.6em; color: #9c2623; }
 #share-url { width: min(100%, 780px); padding: 7px; margin-top: 5px; }
+.project-links { margin-top: 14px; }
+#storage-status { margin-top: 5px; }
+.wechat-card { position: fixed; z-index: 1; right: 14px; bottom: 14px; width: min(288px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; padding: 14px; border: 1px solid #bfcabe; border-radius: 13px; background: var(--card); box-shadow: 0 4px 24px #142e2933; }
+.wechat-card h2 { font-size: 17px; }
+.wechat-card img { display: block; width: min(180px, 100%); height: auto; margin: 10px auto 0; }
+.wechat-card p { text-align: center; }
 @media (max-width: 760px) { .line { grid-template-columns: 1fr auto; } .line .fields { grid-column: 1/-1; grid-row: 2; } }
 @media (max-width: 520px) { main { width: calc(100% - 22px); margin-top: 11px; } .metrics { grid-template-columns: 1fr; gap: 8px; } .panel, details { padding-inline: 12px; } }
-@media print { .actions, #share-url { display: none; } main { width: 100%; margin: 0; } .hero { background: white; color: var(--ink); } .hero p, .metrics strong, .metrics small { color: var(--ink); } .line { break-inside: avoid; } }
+@media print { .actions, #share-url, .wechat-card { display: none; } main { width: 100%; margin: 0; } .hero { background: white; color: var(--ink); } .hero p, .metrics strong, .metrics small { color: var(--ink); } .line { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -89,8 +97,10 @@ a { color: #265a44; }
     <p class="note">资金来源为已有可用存款、退休前到手收入及退休后养老金。覆盖率为资金来源 ÷ 累计支出，暂按实际购买力不变测算。分档线为80%、100%、120%，按全期总额评价。分享链接包含已填写的收入和存款。</p>
   </section>
   <section class="panel" aria-labelledby="expense-title">
-    <div class="section-head"><h2 id="expense-title">分项清单</h2><div class="actions"><button type="button" id="edit" aria-pressed="false">编辑项目</button><button type="button" id="toggle">展开全部</button></div></div>
+    <div class="section-head"><h2 id="expense-title">分项清单</h2><div class="actions"><button type="button" id="edit" aria-pressed="false">编辑项目</button><button type="button" id="toggle">展开全部</button><button type="button" id="save-plan">保存到本机</button><button type="button" id="clear-plan" disabled>清除本地保存</button></div></div>
     <p class="note">可直接修改金额、年龄和分摊比例。开启编辑项目后，可修改名称、依据和计入状态，在各大类下新增月付、年付或一次性费用。</p>
+    <p class="note">保存后，再次打开页面会恢复本机方案。通过分享链接打开时优先显示链接里的方案。清除本地保存只删除已保存的副本。</p>
+    <p id="storage-status" class="note" role="status"></p>
     <div class="chart" id="chart" aria-hidden="true"></div>
   </section>
   <div id="groups"></div>
@@ -103,11 +113,23 @@ a { color: #265a44; }
   <footer class="panel note source">
     <p><strong>默认依据</strong>　生活费、房租、婚嫁加项、子女预算和起止年龄来自本次讨论。子女60万元参考你提供的全国至18岁58万元、城镇71.30万元、乡村39.20万元。表内分项没有实际报价的部分采用预算拆分，可直接修改。全国居民消费水平仅供对照。<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener noreferrer">国家统计局2025年居民收支数据</a></p>
     <p>住房计入本金和利息，房产余值另看。共用房车费用归房车清单。医疗按报销后的自付金额估算。彩礼计男方支出，实际返还或带回共同家庭的钱可填写抵减项。各项持续支出按设定区间均摊，结婚、生育、赡养和换车时点可按家庭计划调整。</p>
+    <nav class="actions project-links" aria-label="项目与关注">
+      <a class="button" href="https://github.com/wuiyan/life-budget-calculator" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a class="button" href="https://github.com/wuiyan/life-budget-calculator/issues/new" target="_blank" rel="noopener noreferrer">反馈问题或建议</a>
+      <button type="button" id="open-wechat" aria-controls="wechat-card" aria-expanded="false">关注微信公众号</button>
+    </nav>
   </footer>
 </main>
+<aside id="wechat-card" class="wechat-card" aria-labelledby="wechat-title" hidden>
+  <div class="section-head"><h2 id="wechat-title">关注微信公众号</h2><button type="button" id="close-wechat" aria-label="关闭公众号卡片">关闭</button></div>
+  <img src="assets/wechat-qrcode.jpg" width="430" height="430" alt="微信公众号二维码">
+  <p class="note">微信扫码或长按识别二维码</p>
+</aside>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+const savedPlanKey = 'life-budget-calculator:plan:v1';
+const wechatSeenKey = 'life-budget-calculator:wechat-seen';
 const field = (key, label, initial, max = 100000000, step = 1) => ({ key, label, initial, max, step });
 const age = (key, label, initial) => field(key, label, initial, 120);
 const amount = (key, label, value) => field(key, label, value, 10000, 0.01);
@@ -403,10 +425,56 @@ function setInputs(values) {
 
 function sharedValues() {
   const code = new URLSearchParams(location.hash.slice(1)).get('budget');
+  if (!code) return null;
   try {
-    const bytes = Uint8Array.from(atob(code || 'e30='), char => char.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes)) || {};
-  } catch { return {}; }
+    const bytes = Uint8Array.from(atob(code), char => char.charCodeAt(0));
+    return parsePlan(new TextDecoder().decode(bytes));
+  } catch { return null; }
+}
+
+function parsePlan(json) {
+  const plan = JSON.parse(json);
+  return plan && typeof plan === 'object' && !Array.isArray(plan) ? plan : null;
+}
+
+function storedPlan() {
+  try { return parsePlan(localStorage.getItem(savedPlanKey)); }
+  catch { return null; }
+}
+
+function planSnapshot(s) {
+  const plan = Object.fromEntries(allFields.filter(f => Number.isFinite(s[f.key]) && s[f.key] !== f.initial).map(f => [f.key, s[f.key]]));
+  plan.mode = mode;
+  plan.plans = tasks;
+  plan.rows = changesByRow;
+  plan.custom = customByGroup.map(items => items.map(({ display, ...data }) => data));
+  return plan;
+}
+
+function loadActivePlan() {
+  const shared = sharedValues();
+  const saved = storedPlan();
+  loadPlan(shared ?? saved ?? defaults);
+  $('clear-plan').disabled = !saved;
+  $('storage-status').textContent = saved && !shared ? '已恢复本地保存的方案。' : '';
+}
+
+function showWechatCard(open) {
+  $('wechat-card').hidden = !open;
+  $('open-wechat').setAttribute('aria-expanded', String(open));
+}
+
+function offerWechatCard(manual = false) {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  try {
+    if (!manual && localStorage.getItem(wechatSeenKey) === today) return;
+    localStorage.setItem(wechatSeenKey, today);
+  } catch {
+    if (!manual) return;
+  }
+  showWechatCard(true);
+  if (manual) $('close-wechat').focus();
 }
 
 function loadPlan(saved) {
@@ -550,6 +618,7 @@ function render() {
   });
   $('problem').textContent = error;
   $('share').disabled = Boolean(error);
+  $('save-plan').disabled = Boolean(error);
   if (error) {
     $('total').textContent = $('net').textContent = $('reserve').textContent = '—';
     $('period').textContent = '请修正测算条件';
@@ -593,8 +662,37 @@ mountFields($('retirement-settings'), retirement);
 mountFields($('income-settings'), income);
 mountGroups();
 mountTasks();
-loadPlan(sharedValues());
-window.addEventListener('hashchange', () => loadPlan(sharedValues()));
+loadActivePlan();
+window.addEventListener('hashchange', loadActivePlan);
+window.addEventListener('storage', event => {
+  if (event.key === savedPlanKey || event.key === null) $('clear-plan').disabled = !storedPlan();
+});
+$('save-plan').addEventListener('click', () => {
+  const s = render();
+  if (!s) return;
+  try {
+    localStorage.setItem(savedPlanKey, JSON.stringify(planSnapshot(s)));
+    $('clear-plan').disabled = false;
+    $('storage-status').textContent = '已保存当前方案到本机。';
+  } catch { $('storage-status').textContent = '浏览器无法保存方案，请检查存储权限或空间。'; }
+});
+$('clear-plan').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(savedPlanKey);
+    $('clear-plan').disabled = true;
+    $('storage-status').textContent = '已清除本地保存。';
+  } catch { $('storage-status').textContent = '浏览器无法清除本地保存。'; }
+});
+$('open-wechat').addEventListener('click', () => offerWechatCard(true));
+$('close-wechat').addEventListener('click', () => {
+  showWechatCard(false);
+  if (document.activeElement === $('close-wechat')) $('open-wechat').focus({ preventScroll: true });
+});
+if (navigator.locks) {
+  navigator.locks.request(wechatSeenKey, () => offerWechatCard()).catch(() => offerWechatCard());
+} else {
+  offerWechatCard();
+}
 document.querySelector('main').addEventListener('input', event => {
   if (event.target.type === 'number' && !event.target.closest('.edit-fields')) render();
 });
@@ -624,12 +722,7 @@ $('toggle').addEventListener('click', () => {
 $('share').addEventListener('click', async () => {
   const s = render();
   if (!s) return;
-  const changes = Object.fromEntries(allFields.filter(f => Number.isFinite(s[f.key]) && s[f.key] !== f.initial).map(f => [f.key, s[f.key]]));
-  changes.mode = mode;
-  changes.plans = tasks;
-  changes.rows = changesByRow;
-  changes.custom = customByGroup.map(items => items.map(({ display, ...data }) => data));
-  const bytes = new TextEncoder().encode(JSON.stringify(changes));
+  const bytes = new TextEncoder().encode(JSON.stringify(planSnapshot(s)));
   const encoded = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
   const url = new URL(location.href);
   url.hash = new URLSearchParams({ budget: encoded });
